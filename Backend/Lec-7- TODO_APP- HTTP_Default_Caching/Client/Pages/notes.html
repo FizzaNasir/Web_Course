@@ -1,0 +1,70 @@
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>TOTONotes — All notes</title>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div class="container">
+<header>
+<h1>TOTONotes</h1>
+<a class="btn" href="/new.html">+ New Note</a>
+</header>
+
+
+<main>
+<section id="notes-list">
+        <!-- Notes will be injected here -->
+</section>
+</main>
+</div>
+<script>
+async function renderNotesList() {
+  try {
+  const container = document.getElementById('notes-list');
+  container.innerHTML = '<p>Loading notes...</p>';
+
+  const res = await fetch(`api/notes/user`, {
+    method: 'GET',       
+    headers: {
+      'Content-Type': 'application/json',
+    },
+    credentials: 'include' 
+  });
+  
+
+    if (res.status === 401 || res.status === 403) {
+      return window.location.href = "./error.html";
+    }
+
+      const notes = await res.json();
+      if (notes.data.length === 0) {
+        container.innerHTML = '<p>No notes yet — create one.</p>';
+        return;
+      }
+
+      container.innerHTML = ''; 
+      console.log("notesss", notes)
+      notes.data.slice().reverse().forEach(note => {
+        const el = document.createElement('div');
+        el.className = 'note-card';
+        el.innerHTML = `
+          <div class="note-title">
+            <a class="title_dec" href="/show.html?id=${note.id}">${note.title}</a>
+          </div>
+          <div class="note-content">${note.content || ''}</div>
+        `;
+        container.appendChild(el);
+      });
+  }
+  // }
+  catch (error) {
+    console.log("Error: ", error)
+  }
+
+}
+renderNotesList();
+</script>
+</body>
+</html>

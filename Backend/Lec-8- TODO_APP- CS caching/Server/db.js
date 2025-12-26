@@ -1,0 +1,26 @@
+const { Pool } = require('pg');
+const pg = require('pg')
+pg.types.setTypeParser(pg.types.builtins.TIMESTAMP, (value) => value);
+const pool = new Pool({
+    user: process.env.PGUSER,
+    host: process.env.PGHOST,
+    database: process.env.PGDATABASE,
+    password: process.env.PGPASSWORD,
+    port: process.env.PGPORT,
+});
+
+
+pool.connect((err, client, release) => {
+    if (err) {
+        return console.error('Error acquiring client', err.stack);
+    }
+    client.query('SELECT NOW()', (err, result) => {
+        release();
+        if (err) {
+            return console.error('Error executing query', err.stack);
+        }
+        console.log('PostgreSQL connected:', result.rows[0].now);
+    });
+});
+
+module.exports = pool

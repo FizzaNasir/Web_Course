@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+<body> 
+    <!-- <input type="text" id="name" name="name" required>
+    <span id="info" style="color: red; display: none;"></span> -->
+
+    <!-- <form id="myForm">
+    <label for="age">Age:</label>
+    <input type="number" id="age" name="age" required>
+    <span id="error" style="color: red; display: none;">Age must be between 18 and 60</span>
+    <br><br>
+    <button type="submit">Submit</button>
+    </form>
+
+      
+     <script>
+            const form = document.getElementById("myForm");
+            const age = document.getElementById("age");
+            const error = document.getElementById("error");
+
+            const info = document.getElementById("info");
+            const name = document.getElementById("name");
+
+            form.addEventListener("submit", function(event) {
+                console.log(event)
+                if (age.value < 18 || age.value > 60) {
+                error.style.display = "inline";
+                event.preventDefault(); 
+                } else {
+                error.style.display = "none";
+                }
+            }); -->
+
+
+            // name.addEventListener("focus", (event)=>{
+            //     info.style.display = "inline"
+            //     info.innerHTML = "Name must be 3 characters long"
+
+            // })
+     
+            // name.addEventListener("keypress", (event)=>{
+            //       if(name.value.length > 3)
+            //     {
+            //         info.innerHTML=""
+            //     }
+            // })
+
+
+
+     
+       </script>
+</body>
+</html>
+
+<!-- 
+ <HTML>
+ <HEAD>
+ <SCRIPT>
+ function validate(form) {
+ var errors = "" ;
+ if (form.firstname.value.length < 3) {
+    errors += "\nFirst name must be at least 3 characters long." ;
+ }
+ if (form.lastname.value.length < 5) {
+    errors += "\nLast name must be at least 5 characters long." ;
+ }
+ if (errors.length > 0) {
+    alert("Please correct the following errors:" + errors) ;
+    return false ;
+ }
+ else {
+    return true ;
+ }
+ }
+ </SCRIPT>
+
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+    <FORM NAME="form1" METHOD="post" ACTION="... "
+        onSubmit="return validate(this)">
+        <TABLE CELLPADDING=5 BORDER=0>
+            <TR>
+                <TD ALIGN="right">First Name:</TD>
+                <TD ALIGN="left"><INPUT TYPE="text" NAME="firstname"></TD>
+            </TR>
+            <TR>
+                <TD ALIGN="right">Last Name:</TD>
+                <TD ALIGN="left"><INPUT TYPE="text" NAME="lastname"></TD>
+            </TR>
+            <TR>
+                <TD COLSPAN=2 ALIGN="center">
+                <input type="submit" value="submit"><TD></TD>
+            </TR>
+        </TABLE>
+    </FORM>
+ </BODY>
+ </HTML> -->

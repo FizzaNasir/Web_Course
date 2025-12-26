@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>onfocus Example</title>
+  
+  <script>
+    function fillHint() {
+      document.getElementById("emailField").value = "example@email.com";
+    }
+  </script>
+
+</head>
+
+<body>
+  <h2>onfocus Example</h2>
+  Enter your email: 
+  <input type="text" id="emailField" name="in" onfocus="fillHint()">
+</body>
+</html>

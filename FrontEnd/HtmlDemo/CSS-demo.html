@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Internal CSS with Class and ID</title>
+  <link rel="stylesheet" type="text/css" href="CSS/style.css">  
+
+  <!-- Internal CSS -->
+  <style>
+    body {
+      background-color: #f0f8ff;
+      font-family: Arial, sans-serif;
+    }
+
+    h1 {
+      color: darkblue;
+      text-align: center;
+    }
+
+    p {
+      font-size: 18px;
+      color: green;
+    }
+
+    .highlight {
+      background-color: yellow;
+      font-weight: bold;
+    }
+
+    #special {
+      color: red;
+      font-size: 20px;
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <h1 style="color: palevioletred;">Welcome to My Page</h1>
+
+  <p>This is a normal paragraph.</p>
+
+  <p class="highlight">This paragraph uses a <b>class</b> selector.</p>
+
+  <p id="special">This paragraph uses an <b>ID</b> selector.</p>
+
+</body>
+</html>

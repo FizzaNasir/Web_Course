@@ -1,0 +1,25 @@
+    body {
+      background-color: #f0f8ff;
+      font-family: Arial, sans-serif;
+    }
+
+    h1 {
+      color: darkblue;
+      text-align: center;
+    }
+
+    p {
+      font-size: 18px;
+      color: green;
+    }
+
+    .highlight {
+      background-color: yellow;
+      font-weight: bold;
+    }
+
+    #special {
+      color: red;
+      font-size: 20px;
+      text-decoration: underline;
+    }

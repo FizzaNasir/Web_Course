@@ -1,0 +1,48 @@
+<html>
+    <head>
+        
+    </head>
+    <body>
+
+        <form id="myform">
+            Name: <input id="firstnameId" name="firstname"/>
+            <span id="nameError" style="color: red;"></span>
+            <br/>
+            Age: <input id="ageId" type="number" name="agename"/>
+            <span id="ageError" style="color: red;"></span>
+            <br/>
+            <button type="submit">Submit</button>
+        </form>
+
+        <script>
+                let form = document.getElementById("myform")
+                let ageSpan = document.getElementById("ageError")
+
+                let firstname  = document.getElementById("firstnameId")
+                let nameSpan = document.getElementById("nameError")
+
+                form.addEventListener("submit", function(event){
+
+                    console.log(event)
+                    if(form.agename.value < 18) {
+                        ageSpan.innerHTML = "Age should not be less than 18"
+                        event.preventDefault()
+                    }
+                })
+
+                firstname.addEventListener("focus", (event) => {
+                    if(firstname.value.length < 4) {
+                        nameSpan.innerHTML = "Name should be greater than 4"
+                    }}
+                )
+                
+                firstname.addEventListener("keypress", (event) => {
+                    if(firstname.value.length > 4) {
+                        // nameSpan.innerHTML = ""
+                        nameSpan.style.display = "none"
+                    }}
+                )
+                
+        </script>
+    </body>
+</html>

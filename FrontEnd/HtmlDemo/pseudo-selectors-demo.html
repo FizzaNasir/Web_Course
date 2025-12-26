@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Pseudo Selectors Demo</title>
+  <style>
+    /* Hover effect on button */
+    button:hover {
+      background-color: green;
+      color: white;
+      cursor: pointer;
+    }
+
+    /* Focus effect on input field */
+    input:focus {
+      border: 2px solid blue;
+      background-color: #3ebf89;
+    }
+
+    /* First paragraph gets special style */
+    p:first-child {
+      color: red;
+      font-weight: bold;
+    }
+
+    /* Every even list item styled differently */
+    li:nth-child(even) {
+      background-color: #9ebcd9;
+    }
+    #btn:hover {
+       background-color: blue;
+      color: white;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>CSS Pseudo Selectors Demo</h2>
+
+  <button id="btn">Hover over me</button><br><br>
+
+  <input type="text" placeholder="Click inside me (focus)">
+  
+  <div>
+    <p>This is the first paragraph (styled with :first-child)</p>
+    <p>This is another paragraph</p>
+    <p>Yet another paragraph</p>
+  </div>
+
+  <h3>List Example (nth-child)</h3>
+  <ul>
+    <li>Item 1</li>
+    <li>Item 2</li>
+    <li>Item 3</li>
+    <li>Item 4</li>
+    <li>Item 5</li>
+  </ul>
+
+</body>
+</html>

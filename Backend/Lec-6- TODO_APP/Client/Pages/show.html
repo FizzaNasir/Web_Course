@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>View Note — TOTONotes</title>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1 id="note-title">Loading...</h1>
+    <div>
+      <a id="edit-link" class="btn" href="#">Edit</a>
+      <a class="btn" href="/index.html">All Notes</a>
+    </div>
+  </header>
+
+  <main>
+    <article id="note-content">Loading content...</article>
+    <div class="danger">
+      <button id="delete-btn" class="btn">Delete</button>
+    </div>
+  </main>
+</div>
+
+<script>
+async function loadNotePage() {
+  const titleEl = document.getElementById('note-title');
+  const contentEl = document.getElementById('note-content');
+  const editLink = document.getElementById('edit-link');
+  const deleteBtn = document.getElementById('delete-btn');
+
+  try {
+    const qs = new URLSearchParams(location.search);
+    const id = qs.get('id');
+
+    if (!id) {
+      location.href = '/';
+      return;
+    }
+    const res = await fetch(`/api/notes/${id}`);
+
+    if (!res.ok) {
+      throw new Error('Note not found');
+    }
+
+    const note = await res.json();
+    titleEl.textContent = note.title;
+    contentEl.textContent = note.content || "";
+    editLink.href = `/edit.html?id=${id}`;
+
+    deleteBtn.addEventListener('click', async () => {
+      if (!confirm('Delete this note?')) return;
+
+      const delRes = await fetch(`/api/notes/${id}`, {
+        method: 'DELETE'
+      });
+
+      if (delRes.ok) {
+        location.href = '/';
+      } else {
+        alert('Delete failed');
+      }
+    });
+
+  } catch (err) {
+    titleEl.textContent = 'Error loading note';
+    contentEl.textContent = '';
+    console.error(err);
+  }
+}
+loadNotePage();
+</script>
+</body>
+</html>

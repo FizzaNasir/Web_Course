@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Edit Note — TOTONotes</title>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div class="container">
+<header>
+<h1>Edit Note</h1>
+<a class="btn" href="/">◀ Back</a>
+</header>
+
+
+<main>
+<form id="edit-form">
+<!-- <label>Title -->
+    <input name="title" required />
+<!-- </label> -->
+<!-- <label>Content -->
+    <textarea name="content" rows="8"></textarea>
+<!-- </label> -->
+<div class="actions">
+<button type="submit" class="btn">Save</button>
+</div>
+</form>
+</main>
+</div>
+
+
+<script src="/app.js"></script>
+<script>
+const qs = new URLSearchParams(location.search);
+const id = qs.get('id');
+if (!id) location.href = '/';
+
+(async function(){
+  const note = await fetch(`/api/notes/${id}`);
+  const parsedNote = await note.json()
+  console.log(parsedNote)
+  document.querySelector('[name=title]').value = parsedNote.title;
+  document.querySelector('[name=content]').value = parsedNote.content;
+})();
+
+
+document.getElementById('edit-form').addEventListener('submit', async (e) => {
+e.preventDefault();
+const fd = new FormData(e.target);
+const payload = { title: fd.get('title'), content: fd.get('content') };
+const res = await fetch(`/api/notes/${id}`, {
+method: 'PUT',
+headers: { 'Content-Type': 'application/json' },
+body: JSON.stringify(payload)
+});
+if (res.ok) {
+const note = await res.json();
+location.href = `/show.html?id=${note.id}`;
+} else alert('Save failed');
+});
+</script>
+</body>
+</html>

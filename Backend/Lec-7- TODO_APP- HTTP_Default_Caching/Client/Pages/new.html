@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>New Note — TOTONotes</title>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div class="container">
+<header>
+<h1>New Note</h1>
+<a class="btn" href="/">◀ Back</a>
+</header>
+
+
+<main>
+<form id="new-note-form">
+<label>Title<input name="title" required /></label>
+<label>Content<textarea name="content" rows="8"></textarea></label>
+<div class="actions">
+<button type="submit" class="btn">Create</button>
+</div>
+</form>
+</main>
+</div>
+
+<script>
+    if (document.getElementById('new-note-form')) {
+    
+
+    const form = document.getElementById('new-note-form');
+    form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const fd = new FormData(form);
+    const payload = { 
+        title: fd.get('title'), 
+        content: fd.get('content')
+    };
+
+    const res = await fetch('/api/notes', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json',
+             },
+            credentials: 'include',
+            body: JSON.stringify(payload)
+        });
+
+    console.log("res", res);
+        if (res.ok) {
+            const note = await res.json();
+                console.log("res", res);
+
+            location.href = `/show.html?id=${note.id}`;
+        } else {
+            alert('Error creating note');
+        }
+        });
+    }
+</script>
+</body>
+</html>

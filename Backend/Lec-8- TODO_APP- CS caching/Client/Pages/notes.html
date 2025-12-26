@@ -1,0 +1,188 @@
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>TOTONotes — All notes</title>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div class="container">
+<header>
+<h1>TOTONotes</h1>
+<a class="btn" href="/new.html">+ New Note</a>
+</header>
+
+
+<main>
+<section id="notes-list">
+        <!-- Notes will be injected here -->
+</section>
+</main>
+</div>
+<!-- <script src="../cache.js">
+async function renderNotesList() {
+  try {
+  const cached = getCachedNotes();
+  // const headers = {};
+
+  const container = document.getElementById('notes-list');
+  container.innerHTML = '<p>Loading notes...</p>';
+
+  // if (cached?.lastModified) {
+  //       headers["If-Modified-Since"] = cached.lastModified;
+  //   }
+
+
+  const res = await fetch(`api/notes/user`, {
+    method: 'GET',       
+    headers: {
+      'Content-Type': 'application/json',
+       credentials: 'include',
+      //  cache: 'default',
+      'If-Modified-Since' : cached?.lastModified
+
+    }
+  });
+  
+    const notes = await res.json();
+     
+    console.log("Notes", notes)
+
+    if (res.status === 304) {
+      console.log("Using cached version provided by browser.");
+      return cached.data;
+    }
+
+    else if (res.status === 200) {
+        console.log("new data from api");
+        const lastModified = res.headers.get("Last-Modified");
+            const expires = res.headers.get("Expires");
+            saveCachedNotes(notes, lastModified, expires);
+    }
+
+    else if (!res.ok && res.status !== 304) {
+      window.location.href = './error.html'
+    };
+
+    if (!notes.length) {
+      container.innerHTML = '<p>No notes yet — create one.</p>';
+      return;
+    }
+
+    container.innerHTML = ''; 
+   
+    notes.slice().reverse().forEach(note => {
+      const el = document.createElement('div');
+      el.className = 'note-card';
+      el.innerHTML = `
+        <div class="note-title">
+          <a class="title_dec" href="/show.html?id=${note.id}">${note.title}</a>
+        </div>
+        <div class="note-content">${note.content || ''}</div>
+      `;
+      container.appendChild(el);
+    });
+  }
+  // }
+  catch (error) {
+    console.log("Error: ", error)
+  }
+
+}
+renderNotesList();
+</script> -->
+
+<script src="../cache.js"></script>
+
+<script>
+async function renderNotesList() {
+  const CURRENT_TIME =new Date();
+
+  try {
+    const cached = getCachedNotes();
+
+    const container = document.getElementById('notes-list');
+    container.innerHTML = '<p>Loading notes...</p>';
+ 
+    if(cached!= null && new Date(cached.expires) > CURRENT_TIME) {
+      return renderNotesUI(cached.data)
+    }
+
+    const res = await fetch(`api/notes/user`, {
+      method: 'GET',
+      headers: {
+        "Content-Type": "application/json",
+        ...(cached?.lastModified && { "If-Modified-Since": cached.lastModified })
+      },
+      credentials: "include" 
+    });
+
+
+    console.log("respoonse..", res)
+
+    // If 304, return cached copy immediately
+    if (res.status === 304) {
+      console.log("Using cached version");
+      renderNotesUI(cached.data);
+      return;
+    }
+
+    // Otherwise get fresh notes
+    const notes = await res.json();
+    console.log("Notes from API:", notes);
+
+    if (res.status === 401 || res.status === 403) {
+      window.location.href = './error.html';
+      return;
+    }
+
+    if (res.status === 200) {
+      console.log("New data from API", notes);
+
+      const lastModified = res.headers.get("Last-Modified");
+      const expires = res.headers.get("Expires");
+
+      saveCachedNotes(notes, lastModified, expires);
+    }
+
+    renderNotesUI(notes);
+
+  } catch (error) {
+    console.log("Error:", error);
+  }
+}
+
+// Function to render UI
+function renderNotesUI(notes) {
+  console.log("notesss", notes)
+  const container = document.getElementById("notes-list");
+
+  if (notes.data.length === 0) {
+    container.innerHTML = '<p>No notes yet — create one.</p>';
+    return;
+  }
+
+  container.innerHTML = '';
+
+  notes.data
+    .slice()
+    .reverse()
+    .forEach(note => {
+      const el = document.createElement('div');
+      el.className = 'note-card';
+      el.innerHTML = `
+        <div class="note-title">
+          <a class="title_dec" href="/show.html?id=${note.id}">${note.title}</a>
+        </div>
+        <div class="note-content">${note.content || ''}</div>
+      `;
+      container.appendChild(el);
+    });
+}
+
+renderNotesList();
+</script>
+
+
+</body>
+</html>

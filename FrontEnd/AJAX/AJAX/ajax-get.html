@@ -1,0 +1,74 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>AJAX Example with Fetch (async/await)</title>
+  <script>
+    async function loadData() {
+      try {
+        // Make request and wait for response
+        let response = await fetch("https://jsonplaceholder.typicode.com/posts/1");
+        
+        console.log( response)
+
+        // Convert response to JSON
+        let data = await response.json();
+        console.log(data)
+        // Show result in the page
+        document.getElementById("result").innerHTML =
+          "<h3>" + data.title + "</h3><p>" + data.body + "</p>";
+      } catch (error) {
+        document.getElementById("result").innerHTML = "Error loading data.";
+        console.error("Error:", error);
+      }
+    }
+  </script>
+</head>
+<body>
+  <h2>AJAX Demo - GET request</h2>
+  <button onclick="loadData()">Load Data</button>
+  <div id="result" style="margin-top:20px; border:1px solid black; padding:10px;">
+    Data will appear here...
+  </div>
+</body>
+</html> -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>AJAX Example with Fetch (async/await)</title>
+  <script>
+    async function loadData() {
+      try {
+        // Get ID value from input field
+        let id = document.getElementById("postId").value;
+
+        // Make request using the user-provided ID
+        let response = await fetch("https://jsonplaceholder.typicode.com/posts/" + id);
+        
+        // Convert response to JSON
+        let data = await response.json();
+
+        // Show result in the page
+        document.getElementById("result").innerHTML =
+          "<h3>ID: " + data.id + " - " + data.title + "</h3><p>" + data.body + "</p>";
+      } catch (error) {
+        document.getElementById("result").innerHTML = "Error loading data.";
+        console.error("Error:", error);
+      }
+    }
+  </script>
+</head>
+<body>
+  <h2>AJAX Demo - GET request with User Input</h2>
+
+  <label>Enter Post ID: </label>
+  <input type="number" id="postId" placeholder="e.g. 1" min="1" max="100">
+  <button onclick="loadData()">Load Data</button>
+
+  <div id="result" style="margin-top:20px; border:1px solid black; padding:10px;">
+    Data will appear here...
+  </div>
+</body>
+</html>
